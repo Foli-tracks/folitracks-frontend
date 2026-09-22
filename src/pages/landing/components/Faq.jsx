@@ -44,6 +44,12 @@ export default function Faqs() {
       content:
         "FoliTracks stands out from regular mechanic workshops by offering full transparency in every repair and service. With certified in-house mechanics, genuine spare parts, and a digital service history accessible through your car’s unique QR code, you always know what’s been done and what’s next.",
     },
+    {
+      id: "7",
+      title: "Can I register or renew my vehicle license on FoliTracks?",
+      content:
+        "Yes. Vehicle licensing is available as a dedicated flow. You can start a new registration, renewal, replacement, ownership change, or custom plate application, upload the required documents, pay securely, and track your application from the public site or your dashboard.",
+    },
   ];
 
   return (

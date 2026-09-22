@@ -1,4 +1,5 @@
 import imageUrls from "../../../config/imageUrls";
+import licenseServiceIcon from "../../../assets/landing/license-service.svg";
 
 export const HOWS = [
   {
@@ -106,6 +107,14 @@ export const SERVICES = [
     title: "Body Work & Paint Jobs",
     body: "Restore your vehicle’s look with premium body repair and professional paint jobs. Whether it’s fixing dents, scratches, or a full respray, we deliver factory-finish results that make your car look brand new.",
     color: "#FF0000",
+  },
+  {
+    id: 5,
+    img: licenseServiceIcon,
+    title: "Vehicle Licensing",
+    body: "Handle all your vehicle licensing needs in one place. From new registrations to renewals and transfers, we simplify the process so you can stay compliant and get back on the road without the hassle.",
+    color: "#8B5CF6",
+    href: "/licensing",
   },
 ];
 

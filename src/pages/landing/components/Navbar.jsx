@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { SERVICES } from "./Data";
+import { Link, useLocation } from "react-router-dom";
 import imageUrls from "../../../config/imageUrls";
 
 function Navbar({ onContactClick }) {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isLicensing = location.pathname.startsWith("/licensing");
 
   const toggleDropdown = (menu) => {
     setOpenDropdown(openDropdown === menu ? null : menu);
@@ -183,6 +184,20 @@ function Navbar({ onContactClick }) {
                 </div>
               )}
             </div>
+
+            <Link
+              to="/licensing"
+              className={`relative text-sm transition-colors duration-200 pb-1 ${
+                isLicensing
+                  ? "text-gray-900 font-medium"
+                  : "text-gray-800 hover:text-blue-900"
+              }`}
+            >
+              Vehicle Licensing
+              {isLicensing && (
+                <span className="absolute left-0 right-0 -bottom-1 h-0.5 bg-(--red)" />
+              )}
+            </Link>
 
             <Link
               to="/about"
@@ -435,6 +450,18 @@ function Navbar({ onContactClick }) {
                 </div>
               )}
             </div>
+
+            <Link
+              to="/licensing"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`py-3 px-4 text-lg font-medium ${
+                isLicensing
+                  ? "text-gray-900 bg-blue-100 rounded-lg"
+                  : "text-gray-800 hover:text-blue-900"
+              }`}
+            >
+              Vehicle Licensing
+            </Link>
 
             <Link
               to="/about"

@@ -24,6 +24,11 @@ const SERVICES = [
     name: "Body Work & Paint Jobs",
     href: "/#services",
   },
+  {
+    id: 5,
+    name: "Vehicle Licensing",
+    href: "/licensing",
+  },
 ];
 
 const RESOURCES = [

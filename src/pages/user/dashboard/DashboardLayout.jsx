@@ -8,6 +8,7 @@ import Vehicles from "./vehicles/Vehicles";
 import Dashboard from "./Dashboard";
 import ServiceHistory from "./service-history/ServiceHistory";
 import Settings from "./settings/Settings";
+import Licensing from "./licensing/Licensing";
 import AddVehicleForm from "./vehicles/components/AddVehicleForm";
 import EditVehicleForm from "./vehicles/components/EditVehicleForm";
 import RemoveVehicleModal from "./vehicles/components/RemoveVehicleModal";
@@ -17,10 +18,12 @@ import navIcon1 from "../../../assets/dashboardImgs/dashNavs/nav1.svg";
 import navIcon2 from "../../../assets/dashboardImgs/dashNavs/nav2.svg";
 import navIcon3 from "../../../assets/dashboardImgs/dashNavs/nav3.svg";
 import navIcon4 from "../../../assets/dashboardImgs/dashNavs/nav4.svg";
+import navIcon5 from "../../../assets/dashboardImgs/dashNavs/nav5.svg";
 import navIcon1Active from "../../../assets/dashboardImgs/dashNavs/active/nav1.svg";
 import navIcon2Active from "../../../assets/dashboardImgs/dashNavs/active/nav2.svg";
 import navIcon3Active from "../../../assets/dashboardImgs/dashNavs/active/nav3.svg";
 import navIcon4Active from "../../../assets/dashboardImgs/dashNavs/active/nav4.svg";
+import navIcon5Active from "../../../assets/dashboardImgs/dashNavs/active/nav5.svg";
 import logoutIcon from "../../../assets/dashboardImgs/dashNavs/logout.svg";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -57,6 +60,14 @@ const DASHNAVS = [
   },
   {
     id: 4,
+    name: "Licensing",
+    img: navIcon5,
+    activeImg: navIcon5Active,
+    path: "/dashboard/licensing",
+    dot: false,
+  },
+  {
+    id: 5,
     name: "Settings",
     img: navIcon4,
     activeImg: navIcon4Active,
@@ -327,6 +338,8 @@ export default function DashboardLayout() {
       );
     } else if (path === "/dashboard/service-history") {
       return <ServiceHistory />;
+    } else if (path === "/dashboard/licensing") {
+      return <Licensing />;
     } else if (path === "/dashboard/settings") {
       return <Settings />;
     }

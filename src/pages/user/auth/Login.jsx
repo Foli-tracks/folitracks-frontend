@@ -10,7 +10,7 @@ import { loginSchema } from "../../../validation/authSchema";
 import AuthLayout from "./AuthLayout";
 import { useLoginWithEmailMutation, useLoginByQrUploadMutation, useSendLoginOTPMutation } from "../../../redux/api/authApiSlice";
 import usePost from "../../../hooks/usePost";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setUserInfo, setOtpPending } from "../../../redux/slices/appSlice";
 import { convertToBase64 } from "../../../utils/imageUtils";
@@ -20,6 +20,8 @@ import { Html5Qrcode } from "html5-qrcode";
 export default function Login() {
   const [activeTab, setActiveTab] = useState("scan");
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTo = searchParams.get("redirect") || "/dashboard";
   const dispatch = useDispatch();
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -46,7 +48,7 @@ export default function Login() {
             otpEmail: email
           }));
            dispatch(setUserInfo(res.data));
-          navigate("/dashboard");
+          navigate(redirectTo);
         }
       }
     } catch (error) {
@@ -142,7 +144,7 @@ export default function Login() {
                         otpEmail: emailFromUrl
                     }));
                      dispatch(setUserInfo(res.data));
-                    navigate("/dashboard");
+                    navigate(redirectTo);
                 }
             } catch (error) {
                 console.error("External QR Scan error:", error);
@@ -173,7 +175,7 @@ export default function Login() {
     const res = await loginWithEmail(data);
     if (res.status === 200 || res.status == true) {
       dispatch(setUserInfo(res.data));
-      navigate("/dashboard");
+      navigate(redirectTo);
     }
   };
 
@@ -204,7 +206,7 @@ export default function Login() {
           otpEmail: res?.data?.email || res?.email
         }));
          dispatch(setUserInfo(res.data));
-        navigate("/dashboard");
+        navigate(redirectTo);
       }
     } catch (error) {
       console.error("Error uploading QR code:", error);

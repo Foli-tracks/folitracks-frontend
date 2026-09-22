@@ -85,26 +85,55 @@ function Home() {
         <Header
           sub1="HOW WE HELP"
           title="Our Services"
-          sub2="Your one-stop workshop for repairs, maintenance, sales, and shipping — with QR-enabled records that give you instant access to your vehicle’s complete service history."
+          sub2="Your one-stop workshop for repairs, maintenance, sales, shipping, and vehicle licensing — with QR-enabled records that give you instant access to your vehicle’s complete service history."
         />
         <div
           id="services"
-          className="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1 scroll-mt-20"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 scroll-mt-20"
         >
-          {SERVICES.map((service) => (
-            <div
-              key={service.id}
-              className=" grid gap-2 outline border-t-6 rounded-3xl p-4"
-              style={{
-                outlineColor: service.color,
-                borderTopColor: service.color,
-              }}
-            >
-              <img src={service.img} alt="" />
-              <p className="font-[title] font-black text-xl">{service.title}</p>
-              <p className="text-(--grey) text-[16px] ">{service.body}</p>
-            </div>
-          ))}
+          {SERVICES.map((service) => {
+            const cardClass = `grid gap-2 outline border-t-6 rounded-3xl p-4 text-left w-full ${
+              service.href ? "cursor-pointer hover:bg-[#F8FAFC] transition-colors" : ""
+            }`;
+
+            const content = (
+              <>
+                <img src={service.img} alt="" />
+                <p className="font-[title] font-black text-xl">{service.title}</p>
+                <p className="text-(--grey) text-[16px] ">{service.body}</p>
+              </>
+            );
+
+            if (service.href) {
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  onClick={() => navigate(service.href)}
+                  className={cardClass}
+                  style={{
+                    outlineColor: service.color,
+                    borderTopColor: service.color,
+                  }}
+                >
+                  {content}
+                </button>
+              );
+            }
+
+            return (
+              <div
+                key={service.id}
+                className={cardClass}
+                style={{
+                  outlineColor: service.color,
+                  borderTopColor: service.color,
+                }}
+              >
+                {content}
+              </div>
+            );
+          })}
         </div>
       </Container>
       {/* HOW WE HELP END */}

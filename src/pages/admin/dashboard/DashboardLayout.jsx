@@ -5,11 +5,14 @@ import { Bell, Menu, X } from "lucide-react";
 import { useSelector } from "react-redux";
 import Dashboard from "./Dashboard";
 import ServiceHistory from "./service-history/ServiceHistory";
+import Applications from "./applications/Applications";
 import LogoutModal from "./components/LogoutModal";
 import navIcon1 from "../../../assets/dashboardImgs/dashNavs/nav1.svg";
 import navIcon3 from "../../../assets/dashboardImgs/dashNavs/nav3.svg";
+import navIcon5 from "../../../assets/dashboardImgs/dashNavs/nav5.svg";
 import navIcon1Active from "../../../assets/dashboardImgs/dashNavs/active/nav1.svg";
 import navIcon3Active from "../../../assets/dashboardImgs/dashNavs/active/nav3.svg";
+import navIcon5Active from "../../../assets/dashboardImgs/dashNavs/active/nav5.svg";
 import logoutIcon from "../../../assets/dashboardImgs/dashNavs/logout.svg";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -31,6 +34,14 @@ const DASHNAVS = [
   },
   {
     id: 2,
+    name: "Applications",
+    img: navIcon5,
+    activeImg: navIcon5Active,
+    path: "/admin/dashboard/applications",
+    dot: false,
+  },
+  {
+    id: 3,
     name: "Service History",
     img: navIcon3,
     activeImg: navIcon3Active,
@@ -264,6 +275,8 @@ export default function DashboardLayout() {
     const path = location.pathname;
     if (path === "/admin/dashboard" || path === "/admin/dashboard/") {
       return <Dashboard />;
+    } else if (path === "/admin/dashboard/applications") {
+      return <Applications />;
     } else if (path === "/admin/dashboard/service-history") {
       return <ServiceHistory onEditLog={handleAddLog} />;
     }

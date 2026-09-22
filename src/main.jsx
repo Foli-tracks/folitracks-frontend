@@ -8,6 +8,9 @@ import About from "./pages/landing/About.jsx";
 import Services from "./pages/landing/Services.jsx";
 import Terms from "./pages/landing/Terms.jsx";
 import Policy from "./pages/landing/Policy.jsx";
+import Licensing from "./pages/landing/Licensing.jsx";
+import ApplyFlow from "./pages/landing/licensing/ApplyFlow.jsx";
+// import TrackApplication from "./pages/landing/licensing/TrackApplication.jsx";
 import Auth from "./pages/user/auth/Auth.jsx";
 import Login from "./pages/user/auth/Login.jsx";
 import UserDashboardLayout from "./pages/user/dashboard/DashboardLayout.jsx";
@@ -43,6 +46,18 @@ const router = createBrowserRouter([
         path: "policy",
         element: <Policy />,
       },
+      {
+        path: "licensing",
+        element: <Licensing />,
+      },
+      {
+        path: "licensing/apply",
+        element: <ApplyFlow />,
+      },
+      // {
+      //   path: "licensing/track",
+      //   element: <TrackApplication />,
+      // },
       {
         path: "sign-up",
         element: <Auth />,
@@ -90,6 +105,10 @@ const router = createBrowserRouter([
         element: <UserDashboardLayout />,
       },
       {
+        path: "licensing",
+        element: <UserDashboardLayout />,
+      },
+      {
         path: "settings",
         element: <UserDashboardLayout />,
       },
@@ -101,6 +120,10 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        element: <AdminDashboardLayout />,
+      },
+      {
+        path: "applications",
         element: <AdminDashboardLayout />,
       },
       {
