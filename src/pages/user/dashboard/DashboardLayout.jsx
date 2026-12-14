@@ -32,6 +32,7 @@ import { useSendLoginOTPMutation } from "../../../redux/api/authApiSlice";
 import usePost from "../../../hooks/usePost";
 import SearchBar from "./components/SearchBar";
 import CTA from "../../../components/CTA";
+import { getInitials } from "../../../utils/utils";
 
 const DASHNAVS = [
   {
@@ -206,7 +207,7 @@ function DashNav({ currentPath, onLogout }) {
   );
 }
 
-function TopDash({ onAddVehicle }) {
+function TopDash({ onAddVehicle, initials }) {
   return (
     <div className="hidden md:block w-full bg-white border-b pl-44 xl:pl-70 fixed top-0 left-0 z-10">
       <div className="flex justify-between px-4 xl:px-8 py-1.5 xl:py-2.5">
@@ -222,7 +223,7 @@ function TopDash({ onAddVehicle }) {
             <Bell size={16} />
           </div>
           <span className="w-8 h-8 xl:w-12 xl:h-12 flex items-center justify-center text-center bg-(--darkBlue) rounded-full">
-            <p className="text-sm xl:text-xl text-white">CE</p>
+            <p className="text-sm xl:text-xl text-white">{initials}</p>
           </span>
         </div>
       </div>
@@ -233,6 +234,8 @@ function TopDash({ onAddVehicle }) {
 
 export default function DashboardLayout() {
   const { isOtpPending, loginMethod, userInfo } = useSelector((state) => state.app);
+  const user = userInfo?.authResponse || userInfo?.user || userInfo;
+  const userInitials = getInitials(user?.fullname);
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -353,7 +356,7 @@ export default function DashboardLayout() {
         <div className="opacity-20 pointer-events-none blur-sm">
           <DashNav currentPath={location.pathname} />
           <div className="flex-1 min-w-0">
-            <TopDash onAddVehicle={() => { }} />
+            <TopDash onAddVehicle={() => { }} initials={userInitials} />
           </div>
         </div>
       </div>
@@ -378,7 +381,7 @@ export default function DashboardLayout() {
       </div>
 
       <div className="flex-1 min-w-0 overflow-hidden">
-        <TopDash onAddVehicle={() => setShowAddVehicle(true)} />
+        <TopDash onAddVehicle={() => setShowAddVehicle(true)} initials={userInitials} />
         <main className="md:ml-44 xl:ml-70 px-3 xl:px-8 pb-3 xl:pb-6 pt-16 md:pt-12 xl:pt-18 min-h-screen flex flex-col">
           <div className="flex flex-col flex-1 h-full">
             <div className="rounded-2xl pt-8 font-(--body) flex-1 flex flex-col h-full">
