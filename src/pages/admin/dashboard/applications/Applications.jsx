@@ -169,27 +169,27 @@ export default function Applications() {
       label: "Status",
       render: (row) => <StatusBadge status={row.status} />,
     },
-    {
-      key: "actions",
-      label: "Action",
-      className: "text-right",
-      render: (row) => (
-        <TableActionMenu
-          row={row}
-          actions={[
-            { label: "View application", onClick: () => setSelected(row) },
-            {
-              label: "Mark as processing",
-              onClick: () => updateStatus(row.id, "Processing"),
-            },
-            {
-              label: "Approve",
-              onClick: () => updateStatus(row.id, "Approved"),
-            },
-          ]}
-        />
-      ),
-    },
+    // {
+    //   key: "actions",
+    //   label: "Action",
+    //   className: "text-right",
+    //   render: (row) => (
+    //     <TableActionMenu
+    //       row={row}
+    //       actions={[
+    //         { label: "View application", onClick: () => setSelected(row) },
+    //         {
+    //           label: "Mark as processing",
+    //           onClick: () => updateStatus(row.id, "Processing"),
+    //         },
+    //         {
+    //           label: "Approve",
+    //           onClick: () => updateStatus(row.id, "Approved"),
+    //         },
+    //       ]}
+    //     />
+    //   ),
+    // },
   ];
 
   if (selected) {
