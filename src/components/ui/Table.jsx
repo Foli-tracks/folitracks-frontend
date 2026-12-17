@@ -46,7 +46,11 @@ function Table({
   }, [data, activeSearchTerm, searchableFields]);
 
   // Pagination calculations
-  const totalPages = Math.ceil(totalCount / rowsPerPage);
+  const effectiveTotalCount =
+    Number.isFinite(Number(totalCount)) && Number(totalCount) >= 0
+      ? Number(totalCount)
+      : filteredData.length;
+  const totalPages = Math.max(1, Math.ceil(effectiveTotalCount / rowsPerPage));
   const startIndex = (currentPage - 1) * rowsPerPage;
 
   // Detect if data is already paginated by the server

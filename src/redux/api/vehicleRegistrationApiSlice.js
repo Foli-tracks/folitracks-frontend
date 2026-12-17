@@ -20,6 +20,15 @@ const vehicleRegistrationApiSlice = generalApiSlice.injectEndpoints({
       providesTags: ["VehicleRegistration"],
     }),
 
+    adminGetVehicleRegistrations: builder.query({
+      query: (params) => ({
+        url: "/admin/registrations",
+        method: "GET",
+        params,
+      }),
+      providesTags: ["VehicleRegistration"],
+    }),
+
     getVehicleRegistrationById: builder.query({
       query: (id) => ({
         url: `/vehicle-registration/${id}`,
@@ -46,6 +55,7 @@ const vehicleRegistrationApiSlice = generalApiSlice.injectEndpoints({
 export const {
   useCreateVehicleRegistrationMutation,
   useGetVehicleRegistrationsQuery,
+  useAdminGetVehicleRegistrationsQuery,
   useGetVehicleRegistrationByIdQuery,
   useLazyGetVehicleRegistrationByIdQuery,
   useGenerateRegistrationPaymentLinkMutation,

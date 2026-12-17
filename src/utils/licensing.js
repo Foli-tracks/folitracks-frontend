@@ -232,11 +232,11 @@ export function mapRegistrationToApplication(item = {}) {
     item.isPaid === true;
 
   return {
-    id: item._id || item.id || "—",
-    applicant: item.ownerName || item.nameOfNewOwner || "—",
+    id: item.applicationId || item._id || item.id || "—",
+    applicant: item.applicant || item.ownerName || item.nameOfNewOwner || "—",
     email: "",
     phone: item.contactInformation || "",
-    service: item.type || "—",
+    service: item.service || item.type || "—",
     vehicle: item.vehicleMake || "—",
     plateNumber: item.registrationNumber || item.preferredPlateNumber || "—",
     category: item.vehicleCategory || "—",

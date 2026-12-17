@@ -166,7 +166,7 @@ export default function Dashboard() {
           <div className="flex flex-col">
             <SectionHeader
               title="Upcoming Services"
-              to="/dashboard/service-history"
+              to="/admin/dashboard/service-history?tab=upcoming"
             />
 
             <div className="bg-white border rounded-2xl p-2 flex-1 flex flex-col">
@@ -189,7 +189,7 @@ export default function Dashboard() {
           <div className="flex flex-col">
             <SectionHeader
               title="Overdue Services"
-              to="/dashboard/service-history"
+              to="/admin/dashboard/service-history?tab=overdue"
             />
             <div className="bg-white border rounded-2xl p-2 flex-1 flex flex-col">
               {OVERDUE_DATA.length > 0 ? (
@@ -213,7 +213,7 @@ export default function Dashboard() {
         <div>
           <SectionHeader
             title="Service History"
-            to="/dashboard/service-history"
+            to="/admin/dashboard/service-history?tab=completed"
           />
 
           <div className="">

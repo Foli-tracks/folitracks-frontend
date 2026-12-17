@@ -10,7 +10,7 @@ import {
   LICENSE_SERVICES,
   mapRegistrationToApplication,
 } from "../../../../utils/licensing";
-import { useGetVehicleRegistrationsQuery } from "../../../../redux/api/vehicleRegistrationApiSlice";
+import { useAdminGetVehicleRegistrationsQuery } from "../../../../redux/api/vehicleRegistrationApiSlice";
 import useGet from "../../../../hooks/useGet";
 import countImg1 from "../../../../assets/dashboardImgs/dashHome/dashCount1.svg";
 import countImg2 from "../../../../assets/dashboardImgs/dashHome/dashCount2.svg";
@@ -61,15 +61,16 @@ export default function Applications() {
   const [filterValues, setFilterValues] = useState({});
   const [selected, setSelected] = useState(null);
   const [localStatus, setLocalStatus] = useState({});
+  const [page, setPage] = useState(1);
 
   const queryParams = useMemo(() => {
-    const params = { limit: 50, page: 1 };
+    const params = { limit: 10, page };
     if (filterValues.Service) params.type = filterValues.Service;
     if (searchTerm.trim()) params.search = searchTerm.trim();
     return params;
-  }, [filterValues.Service, searchTerm]);
+  }, [filterValues.Service, searchTerm, page]);
 
-  const { data, loading } = useGet(useGetVehicleRegistrationsQuery, queryParams);
+  const { data, loading } = useGet(useAdminGetVehicleRegistrationsQuery, queryParams);
 
   const applications = useMemo(() => {
     return normalizeList(data).map((item) => {
@@ -80,6 +81,13 @@ export default function Applications() {
       return mapped;
     });
   }, [data, localStatus]);
+
+  const parsedTotalCount = Number(data?.totalCount);
+  const totalCount = Number.isFinite(parsedTotalCount) && parsedTotalCount >= 0
+    ? parsedTotalCount
+    : applications.length;
+  const parsedPage = Number(data?.page);
+  const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : page;
 
   const updateStatus = (id, status) => {
     // No status-update endpoint in API yet — keep local UI state only
@@ -106,7 +114,7 @@ export default function Applications() {
   }, [applications, searchTerm, filterValues]);
 
   const stats = [
-    { id: 1, name: "All Applications", num: applications.length, img: countImg1 },
+    { id: 1, name: "All Applications", num: totalCount, img: countImg1 },
     {
       id: 2,
       name: "Under Review",
@@ -213,15 +221,19 @@ export default function Applications() {
             <SearchBar
               placeholder="Search applications"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setPage(1);
+              }}
               className="w-full lg:w-75"
             />
             <FilterDropdown
               categories={FILTER_CATEGORIES}
               values={filterValues}
-              onChange={(category, value) =>
-                setFilterValues((prev) => ({ ...prev, [category]: value }))
-              }
+              onChange={(category, value) => {
+                setFilterValues((prev) => ({ ...prev, [category]: value }));
+                setPage(1);
+              }}
             />
           </div>
 
@@ -233,7 +245,10 @@ export default function Applications() {
               data={filtered}
               rowsPerPage={10}
               showSearch={false}
-              showPagination={filtered.length > 10}
+              showPagination={totalCount > 10}
+              totalCount={totalCount}
+              currentPage={currentPage}
+              onPageChange={setPage}
             />
           ) : (
             <EmptyState

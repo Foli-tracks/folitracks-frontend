@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { CheckSquare, Clock, AlertTriangle } from "lucide-react";
 import DashHeader from "../components/DashHeader";
 import SearchBar from "../components/SearchBar";
@@ -12,7 +13,12 @@ import UpcomingServices, { UPCOMING_FILTER_CATEGORIES } from "./components/Upcom
 import OverdueServices, { OVERDUE_FILTER_CATEGORIES } from "./components/OverdueServices";
 
 function ServiceHistory({ onEditLog, onRemoveLog }) {
-  const [activeTab, setActiveTab] = useState("completed");
+  const [searchParams] = useSearchParams();
+  const tabFromUrl = searchParams.get("tab");
+  const initialTab = ["completed", "upcoming", "overdue"].includes(tabFromUrl)
+    ? tabFromUrl
+    : "completed";
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [counts, setCounts] = useState({ completed: 0, upcoming: 0, overdue: 0 });
   const [searchTerms, setSearchTerms] = useState({ completed: "", upcoming: "", overdue: "" });
   const [filterValues, setFilterValues] = useState({});
@@ -20,6 +26,10 @@ function ServiceHistory({ onEditLog, onRemoveLog }) {
   const [selectedVehicle, setSelectedVehicle] = useState(null);
   const [rescheduleRow, setRescheduleRow] = useState(null);
   const [pages, setPages] = useState({ completed: 1, upcoming: 1, overdue: 1 });
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   const { postData: changeServiceStatus, isLoading: loadingChangeServiceStatus } = usePost(useAdminChangeServiceStatusMutation)
 
