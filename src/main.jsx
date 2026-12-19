@@ -25,6 +25,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
+    errorElement: <StatusPage type="error" />,
     children: [
       {
         index: true,
@@ -86,11 +87,16 @@ const router = createBrowserRouter([
         path: "admin/reset-password",
         element: <AdminResetPassword />,
       },
+      {
+        path: "*",
+        element: <StatusPage type="not-found" />,
+      },
     ],
   },
   {
     path: "dashboard",
     element: <UserDashboardLayout />,
+    errorElement: <StatusPage type="error" />,
     children: [
       {
         index: true,
@@ -117,6 +123,7 @@ const router = createBrowserRouter([
   {
     path: "admin/dashboard",
     element: <AdminDashboardLayout />,
+    errorElement: <StatusPage type="error" />,
     children: [
       {
         index: true,
@@ -132,6 +139,10 @@ const router = createBrowserRouter([
       },
     ],
   },
+  {
+    path: "*",
+    element: <StatusPage type="not-found" />,
+  },
 ]);
 
 import { Provider } from "react-redux";
@@ -139,23 +150,27 @@ import { store } from "./redux/store";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import AppErrorBoundary from "./components/AppErrorBoundary";
+import StatusPage from "./components/StatusPage";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <Provider store={store}>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        style={{ zIndex: 99999 }}
-      />
-      <RouterProvider router={router} />
-    </Provider>
+    <AppErrorBoundary>
+      <Provider store={store}>
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          style={{ zIndex: 99999 }}
+        />
+        <RouterProvider router={router} />
+      </Provider>
+    </AppErrorBoundary>
   </StrictMode>,
 );
