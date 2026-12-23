@@ -47,7 +47,7 @@ function Home() {
           <p className="text-(--red) text-sm max-lg:mt-5">
             QR-ENABLED VEHICLE SERVICE SYSTEM
           </p>
-          <p className="font-[title] text-[48px] font-black leading-[1.12] tracking-tight max-md:text-[40px]">
+          <p className="font-[title] text-[48px] font-bold leading-[1.12] tracking-tight max-md:text-[40px]">
             Innovative Vehicle Care Solutions Tailored for You
           </p>
           <p className="text-[20px] leading-relaxed max-w-[680px] max-lg:mx-auto max-lg:text-center">
