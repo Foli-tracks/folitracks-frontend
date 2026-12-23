@@ -42,15 +42,15 @@ function Home() {
         }}
       />
       {/* HERO */}
-      <div className="h-full w-full flex xl:pl-30 pl-10 max-lg:flex max-lg:flex-col max-lg:static max-lg:px-10 tracking-tight max-md:px-4 max-md:pt-12 relative z-10">
-        <div className=" flex flex-col gap-2 w-[60%] justify-center max-lg:w-full max-lg:justify-center max-lg:text-center max-lg:mb-6 max-md:mb-4">
+      <div className="h-full w-full flex pl-[100px] max-lg:flex max-lg:flex-col max-lg:static max-lg:px-10 tracking-tight max-md:px-4 max-md:pt-12 relative z-10">
+        <div className="flex flex-col gap-3 w-[60%] justify-center xl:pb-12 max-lg:w-full max-lg:justify-center max-lg:text-center max-lg:mb-6 max-md:mb-4">
           <p className="text-(--red) text-sm max-lg:mt-5">
             QR-ENABLED VEHICLE SERVICE SYSTEM
           </p>
-          <p className="text-[56px] font-bold leading-tight tracking-tight max-md:text-[40px]">
+          <p className="font-[title] text-[48px] font-black leading-[1.12] tracking-tight max-md:text-[40px]">
             Innovative Vehicle Care Solutions Tailored for You
           </p>
-          <p className="text-[20px]">
+          <p className="text-[20px] leading-relaxed max-w-[680px] max-lg:mx-auto max-lg:text-center">
             Your one-stop workshop for repairs, maintenance, spare parts sales —
             with QR-enabled records that give you instant access to your
             vehicle’s complete service history.
@@ -58,12 +58,12 @@ function Home() {
           <div className="flex gap-4 max-lg:gap-2 max-lg:justify-center max-md:flex-col">
             <CTA
               color="red"
-              name="Repair Your Car"
+              name="Create Account"
               onClick={() => navigate("/sign-up")}
             />
             <CTA
               color="blue"
-              name="Scan QR Code"
+              name="Already have an account? Log in"
               onClick={() => navigate("/login")}
             />
           </div>
@@ -72,7 +72,7 @@ function Home() {
           <img
             src={imageUrls.heroImg}
             alt=""
-            className="xl:w-full w-[80%] max-lg:w-[60%]"
+            className="w-[80%] max-lg:w-[60%]"
           />
         </div>
       </div>
